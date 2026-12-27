@@ -1,13 +1,13 @@
-
+## media.prowlarr.values.yml
+# Pulls official multi-arch (amd64/arm64) LinuxServer.io image directly — no custom GHCR middleman needed.
 replicaCount: 1
 
 image:
-  repository: ghcr.io/bpafoshizle/home-kube-media/prowlarr
+  repository: lscr.io/linuxserver/prowlarr
   tag: latest
   pullPolicy: Always
 
-imagePullSecrets:
-  - name: ghcr-docker-home-kube-media
+imagePullSecrets: []
 
 env:
   - name: PUID
@@ -18,6 +18,14 @@ env:
 service:
   type: ClusterIP
   port: 80
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
 
 volumes:
   - name: media-lynott

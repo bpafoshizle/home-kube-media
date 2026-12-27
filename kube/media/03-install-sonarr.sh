@@ -1,7 +1,9 @@
-helm repo add home-kube-media https://bpafoshizle.github.io/home-kube-media
-helm repo update
+#!/usr/bin/env bash
+set -euo pipefail
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+CHART_DIR="${SCRIPT_DIR}/../../helm/charts/sonarr"
 
-helm install sonarr home-kube-media/sonarr \
-    --values ../kube/media/media.sonarr.values.yml \
-    --namespace media
-
+helm upgrade --install sonarr "${CHART_DIR}" \
+    --values "${SCRIPT_DIR}/media.sonarr.values.yml" \
+    --namespace media \
+    --create-namespace

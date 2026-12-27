@@ -1,7 +1,9 @@
-helm repo add home-kube-media https://bpafoshizle.github.io/home-kube-media
-helm repo update
+#!/usr/bin/env bash
+set -euo pipefail
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+CHART_DIR="${SCRIPT_DIR}/../../helm/charts/radarr"
 
-helm install radarr home-kube-media/radarr \
-    --values ../kube/media/media.radarr.values.yml \
-    --namespace media
-
+helm upgrade --install radarr "${CHART_DIR}" \
+    --values "${SCRIPT_DIR}/media.radarr.values.yml" \
+    --namespace media \
+    --create-namespace
