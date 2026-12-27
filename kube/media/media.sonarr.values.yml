@@ -1,13 +1,13 @@
-### media.sonarr.values.yml
+## media.sonarr.values.yml
+# Pulls official multi-arch (amd64/arm64) LinuxServer.io image directly — no custom GHCR middleman needed.
 replicaCount: 1
 
 image:
-  repository: ghcr.io/bpafoshizle/home-kube-media/sonarr
+  repository: lscr.io/linuxserver/sonarr
   tag: latest
   pullPolicy: Always
 
-imagePullSecrets:
-  - name: ghcr-docker-home-kube-media # https://stackoverflow.com/questions/62901288/how-to-use-imagepullsecrets-in-helm-3
+imagePullSecrets: []
 
 env:
   - name: PUID
@@ -19,19 +19,26 @@ service:
   type: ClusterIP
   port: 80
 
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
 volumes:
   - name: media-lynott
     persistentVolumeClaim:
-      claimName: "media-lynott" # PersistentVolumeClaim created earlier
+      claimName: "media-lynott"
 
 volumeMounts:
   - name: media-lynott
     mountPath: "/config"
-    subPath: "configs/sonarr" # Path /mnt/ssd/media/configs/sonarr where sonarr writes the configuration
+    subPath: "configs/sonarr"
   - name: media-lynott
     mountPath: "/downloads/transmission"
-    subPath: "downloads/transmission" # Path /mnt/ssd/media/downloads/transmission where sonarr picks up downloaded episodes
+    subPath: "downloads/transmission"
   - name: media-lynott
     mountPath: "/tv"
-    subPath: "library/tv" # Path /mnt/ssd/media/library/tv where sonarr moves and renames the episodes
-
+    subPath: "library/tv"
